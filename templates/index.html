@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Studio | Professional AI</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="fas fa-microchip"></i>
+      <span>Agent<strong>Studio</strong></span>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-item active" id="btn-add" onclick="showTab('add')">
+        <i class="fas fa-plus-circle"></i> Create Agent
+      </button>
+      <button class="nav-item" id="btn-list" onclick="showTab('list')">
+        <i class="fas fa-list-ul"></i> Manage Agents
+      </button>
+      <button class="nav-item" id="btn-chat" onclick="showTab('chat')">
+        <i class="fas fa-comment-dots"></i> Chat Interface
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- CREATE AGENT -->
+    <section id="tab-add" class="tab-content active">
+      <div class="content-centered">
+        <div class="section-header">
+          <h2>Build New Agent</h2>
+          <p>Define the personal behavior of your new AI assistant.</p>
+        </div>
+
+        <div class="form-card">
+          <div class="input-field">
+            <label><i class="fas fa-tag"></i> Agent Name</label>
+            <input id="agent-name" placeholder="e.g. Senior Data Analyst">
+          </div>
+
+          <div class="input-field">
+            <label><i class="fas fa-terminal"></i> System Prompt</label>
+            <textarea id="agent-system" rows="5" placeholder="Define how the AI should behave..."></textarea>
+          </div>
+
+          <div class="input-field">
+            <label><i class="fas fa-info-circle"></i> Internal Description</label>
+            <input id="agent-desc" placeholder="What is this agent's primary role?">
+          </div>
+
+          <button class="btn-primary" onclick="addAgent()">
+            <i class="fas fa-rocket"></i> Deploy Agent
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGE AGENTS -->
+    <section id="tab-list" class="tab-content">
+      <div class="section-header space-between">
+        <div>
+          <h2>Agent Directory</h2>
+          <p>Monitor and manage your active AI deployments.</p>
+        </div>
+
+        <button class="btn-outline" onclick="loadAgents()">
+          <i class="fas fa-sync-alt"></i> Refresh List
+        </button>
+      </div>
+
+      <div class="table-card">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="agent-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAT INTERFACE -->
+    <section id="tab-chat" class="tab-content">
+      <div class="chat-container">
+
+        <!-- CHAT CONTROLS -->
+        <div class="chat-controls" style="display:flex; justify-content:space-between; align-items:center; padding:16px;">
+          <div>
+            <select id="agent-select"></select>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <button class="btn-outline" onclick="toggleChatListView()">
+              Chat List
+            </button>
+
+            <button class="btn-outline" onclick="clearChat()">
+              Clear Chat
+            </button>
+          </div>
+        </div>
+
+        <!-- CHAT BOX -->
+        <div id="chat-box" class="chat-engine"></div>
+
+        <!-- CHAT LIST VIEW (HIDDEN BY DEFAULT) -->
+        <div id="chat-list-container"
+             style="display:none;
+                    padding:16px;
+                    gap:16px;
+                    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">
+        </div>
+
+        <!-- CHAT INPUT -->
+        <div class="chat-input-row">
+          <input id="chat-input"
+                 placeholder="Type your instruction..."
+                 onkeypress="handleKeyPress(event)">
+          <button class="btn-send" onclick="sendMessage()">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
