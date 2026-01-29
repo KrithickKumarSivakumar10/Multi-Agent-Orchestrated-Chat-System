@@ -125,6 +125,38 @@ def api_chatlist():
 
     return jsonify(result)
 
+@app.route("/api/workflow", methods=["GET"])
+def api_workflow():
+    conversations_dir = os.path.join(os.path.dirname(__file__), "conversations")
+    workflow = {
+        "general": [],
+        "children": {}
+    }
+
+    if not os.path.exists(conversations_dir):
+        return jsonify(workflow)
+
+    for file in os.listdir(conversations_dir):
+        if not file.endswith(".json"):
+            continue
+
+        path = os.path.join(conversations_dir, file)
+
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+
+            if file.startswith("agent_general_agent"):
+                workflow["general"] = data
+            else:
+                agent_name = file.replace("agent_", "").replace(".json", "")
+                workflow["children"][agent_name] = data
+
+        except Exception:
+            continue
+
+    return jsonify(workflow)
+
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=9000, debug=True)
