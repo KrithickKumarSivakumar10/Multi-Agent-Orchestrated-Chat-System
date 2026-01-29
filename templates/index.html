@@ -105,6 +105,10 @@
           </div>
 
           <div style="display:flex; gap:10px;">
+            <button class="btn-outline" onclick="showWorkflow()">
+              Output Workflow
+            </button>
+
             <button class="btn-outline" onclick="toggleChatListView()">
               Chat List
             </button>
@@ -143,5 +147,17 @@
 </div>
 
 <script src="/static/script.js"></script>
+<!-- FLOATING LOGS BUTTON -->
+<div id="logs-fab" onclick="toggleLogsPanel()">Logs</div>
+
+<!-- LOGS PANEL -->
+<div id="logs-panel">
+  <div class="logs-header">
+    <strong>System Logs</strong>
+    <span onclick="toggleLogsPanel()">✕</span>
+  </div>
+  <pre id="logs-content">Loading logs...</pre>
+</div>
+
 </body>
 </html>
