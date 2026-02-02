@@ -5,8 +5,8 @@ import time
 from agents.agent import Agent
 from database.models import get_all_agents
 
-API_URL = "YOUR_API_URL_HERE"
-API_CODE = "YOUR_API_CODE_HERE"
+API_URL = "YOUR_API_URL"
+API_CODE = "YOUR_API_CODE"
 
 
 # --------------------------------------------------
